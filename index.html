@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HQC404 — Chapitre 2 : Guide d’autoévaluation</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Source+Sans+3:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #2f1f22;
+  --ink-soft: #6d4c50;
+  --ink-muted: #9c8588;
+  --paper: #f8f3f1;
+  --paper-alt: #efe4e1;
+  --rule: #dfcfca;
+  --accent: #8f2f34;
+  --accent-dk: #5f1f24;
+  --accent-deep: #43181b;
+  --accent-lt: #ead0cd;
+  --accent-pale: #f5e6e3;
+  --success: #7c3b2f;
+  --unit-bar: #6f2429;
+  --radius: 6px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: 'Source Sans 3', Arial, sans-serif;
+  background: linear-gradient(180deg, var(--paper) 0%, #fbf8f6 100%);
+  color: var(--ink);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.ident-overlay { position: fixed; inset: 0; background: rgba(47,31,34,.82); z-index: 1000; display: none; align-items: center; justify-content: center; padding: 24px; }
+.ident-overlay.show { display: flex; }
+.ident-card { width: min(520px, 100%); background: #fff; border-radius: 10px; box-shadow: 0 18px 60px rgba(0,0,0,.28); padding: 28px; border-top: 6px solid var(--accent); }
+.ident-card h2 { font-family:'Playfair Display',serif; font-size: 1.45rem; font-weight: 600; color: var(--accent-dk); margin-bottom: 6px; }
+.ident-card p { color: var(--ink-soft); margin-bottom: 18px; font-size: .95rem; }
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.form-field.full { grid-column: 1 / -1; }
+.form-field label { display:block; font-size:.75rem; text-transform:uppercase; letter-spacing:.06em; font-weight:700; color: var(--ink-soft); margin-bottom:5px; }
+.form-field input { width:100%; padding:10px 12px; border:1px solid var(--rule); border-radius:5px; font-size:1rem; color:var(--ink); }
+.form-actions { display:flex; justify-content:flex-end; gap:10px; margin-top:20px; }
+.screen-header { background: var(--accent-deep); padding: 24px 32px 18px; position: sticky; top: 0; z-index: 200; box-shadow: 0 2px 16px rgba(0,0,0,.22); }
+.screen-header h1 { font-family:'Playfair Display',serif; font-size:1.45rem; font-weight:400; color:#fff; margin-bottom:2px; }
+.subtitle { font-size:.75rem; color:#d9b7b2; letter-spacing:.06em; text-transform:uppercase; font-weight:300; }
+.student-line { margin-top:8px; color:#f2dfdc; font-size:.87rem; }
+.student-line span { font-weight:700; }
+.header-actions { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; align-items:center; }
+.btn { font-family:'Source Sans 3',sans-serif; font-size:.8rem; font-weight:700; padding:7px 18px; border-radius:4px; cursor:pointer; border:none; letter-spacing:.04em; text-transform:uppercase; transition:all .15s; }
+.btn-primary { background: var(--accent); color:#fff; }
+.btn-primary:hover { background: #a13a40; }
+.btn-ghost { background: transparent; color:#e3c2bd; border:1px solid #8f5a5d; }
+.btn-ghost:hover { color:#fff; border-color:#d7aaa4; }
+.counter { margin-left:auto; font-size:.78rem; color:#e3c2bd; font-weight:400; }
+.counter span { color:#fff; font-weight:700; font-size:.95rem; }
+.progress-bar { height:3px; background:#5a2427; }
+.progress-fill { height:100%; width:0%; background:#c8847d; transition:width .25s; }
+.main { max-width: 930px; margin:0 auto; padding:28px 24px 80px; }
+.intro { background: var(--accent-pale); border-left:3px solid var(--accent); padding:12px 16px; border-radius:0 var(--radius) var(--radius) 0; margin-bottom:28px; font-size:.9rem; color:var(--accent-dk); }
+.unit { margin-bottom:14px; border:1px solid var(--rule); border-radius:var(--radius); overflow:hidden; background:#fff; box-shadow:0 1px 4px rgba(0,0,0,.04); }
+.unit-header { width:100%; display:flex; align-items:center; gap:12px; padding:11px 16px; background:var(--unit-bar); cursor:pointer; border:0; text-align:left; }
+.unit-header:hover { background:#5f1f24; }
+.unit-title { font-family:'Playfair Display',serif; font-size:1rem; font-weight:400; color:#fff; flex:1; }
+.unit-count { font-size:.72rem; background:rgba(255,255,255,.14); color:rgba(255,255,255,.82); border-radius:10px; padding:2px 10px; font-weight:600; white-space:nowrap; }
+.unit-chevron { color:rgba(255,255,255,.6); font-size:.8rem; transition:transform .2s; }
+.unit.open .unit-chevron { transform:rotate(180deg); }
+.unit-body { display:none; }
+.unit.open .unit-body { display:block; }
+.revision-item { border-bottom:1px solid #f0e7e5; transition:background .12s; }
+.revision-item:last-child { border-bottom:0; }
+.revision-item:hover { background:#fcf8f7; }
+.revision-item.checked { background:#fff3f1; }
+.item-main { display:flex; align-items:flex-start; gap:11px; padding:10px 16px; cursor:pointer; }
+.check-input { width:17px; height:17px; flex-shrink:0; margin-top:4px; accent-color:var(--accent); cursor:pointer; }
+.statement { font-size:.9rem; line-height:1.5; cursor:pointer; color:var(--ink); flex:1; }
+.item-no { display:inline-block; min-width:2.4em; font-weight:700; color:var(--accent-dk); }
+.revision-item.checked .statement { color:var(--accent-dk); font-weight:600; }
+.priority-badge { font-size:.66rem; font-weight:700; letter-spacing:.04em; padding:2px 7px; border-radius:3px; flex-shrink:0; margin-top:3px; white-space:nowrap; }
+.badge-essentiel { background:#f6d6d2; color:#7e2328; }
+.badge-important { background:#eadeda; color:#73343a; }
+.badge-secondaire { background:#f3ece8; color:#8b6763; }
+.badge-reconnaitre { background:#f7f2ef; color:#9a7874; border:1px solid #eadbd7; }
+.note-card { display:none; margin:0 16px 12px 44px; padding:11px 13px; background:#fff; border-left:3px solid #b96f68; border-radius:0 5px 5px 0; color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.04); }
+.revision-item.checked .note-card { display:block; }
+.note-title { font-size:.68rem; text-transform:uppercase; letter-spacing:.07em; font-weight:800; color:var(--accent); margin-bottom:3px; }
+.note-text { font-size:.88rem; line-height:1.55; }
+.print-header { display:none; }
+@media (max-width: 680px) {
+  .screen-header { padding:18px 18px 14px; }
+  .screen-header h1 { font-size:1.18rem; }
+  .main { padding:20px 14px 70px; }
+  .counter { margin-left:0; width:100%; }
+  .unit-title { font-size:.9rem; }
+  .item-main { padding:10px 12px; }
+  .priority-badge { font-size:.6rem; }
+  .note-card { margin-left:36px; margin-right:12px; }
+  .form-grid { grid-template-columns:1fr; }
+}
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background:#fff; font-size:10.5pt; color:#000; }
+  .screen-header, .progress-bar, .intro, .ident-overlay, .unit-header, .btn, .counter { display:none !important; }
+  .main { padding:0; max-width:100%; }
+  .print-header { display:block !important; margin-bottom:16pt; border-bottom:1pt solid #bbb; padding-bottom:8pt; }
+  .print-title { font-family:'Playfair Display',serif; font-size:16pt; font-weight:600; color:#5f1f24; margin-bottom:3pt; }
+  .print-meta { font-size:9.5pt; color:#555; line-height:1.45; }
+  .unit { border:none; box-shadow:none; margin-bottom:8pt; page-break-inside:auto; }
+  .unit-body { display:block !important; }
+  .unit::before { content: attr(data-print-title); display:block; font-family:'Playfair Display',serif; font-size:12pt; font-weight:600; color:#5f1f24; padding:6pt 0 3pt; border-bottom:1.25pt solid #7d2a30; margin-bottom:4pt; page-break-after:avoid; }
+  .unit:not(:has(.revision-item.checked)) { display:none; }
+  .revision-item { display:none; border:0; page-break-inside:avoid; }
+  .revision-item.checked { display:block; background:#fff; margin-bottom:4pt; }
+  .item-main { padding:0; display:block; }
+  .check-input, .priority-badge { display:none; }
+  .statement { display:block; font-size:9.5pt; font-style:italic; color:#333; padding:5pt 7pt; background:#f5f1f0; border:0.5pt solid #ccc; border-bottom:0; }
+  .note-card { display:block !important; margin:0 0 5pt 0; padding:5pt 7pt; border:0.5pt solid #ccc; border-left:0.5pt solid #ccc; border-radius:0; box-shadow:none; }
+  .note-title { display:none; }
+  .note-text { font-size:9.5pt; line-height:1.45; color:#111; }
+  @page { size: letter; margin:18mm 15mm; }
+}
+</style>
+</head>
+<body>
+<div class="ident-overlay" id="identOverlay" role="dialog" aria-modal="true">
+  <div class="ident-card">
+    <h2>Identification de l’élève</h2>
+    <p>Ces informations apparaîtront dans le guide imprimé afin de remettre la copie au bon élève.</p>
+    <div class="form-grid">
+      <div class="form-field"><label for="prenom">Prénom</label><input id="prenom" autocomplete="given-name"></div>
+      <div class="form-field"><label for="nom">Nom</label><input id="nom" autocomplete="family-name"></div>
+      <div class="form-field full"><label for="groupe">Groupe</label><input id="groupe" autocomplete="off"></div>
+    </div>
+    <div class="form-actions">
+      <button class="btn btn-primary" type="button" onclick="saveIdentity()">Commencer</button>
+    </div>
+  </div>
+</div>
+<header class="screen-header">
+  <h1>Chapitre 2 — Les nationalismes et l’autonomie du Canada (1896-1945)</h1>
+  <p class="subtitle">HQC404 · Histoire du Québec et du Canada · 4e secondaire</p>
+  <p class="student-line" id="studentLine">Élève : <span>non identifié</span></p>
+  <div class="header-actions">
+    <button class="btn btn-primary" onclick="generatePDF()">Imprimer / enregistrer en PDF</button>
+    <button class="btn btn-ghost" onclick="showIdentityForm()">Modifier l’identification</button>
+    <button class="btn btn-ghost" onclick="resetAll()">Réinitialiser</button>
+    <div class="counter">Notions à revoir : <span id="count">0</span></div>
+  </div>
+</header>
+<div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+<main class="main">
+  <div class="intro"><strong>Comment utiliser ce guide :</strong> coche les notions que tu ne maîtrises pas. Le texte de révision apparaît immédiatement sous l’énoncé. Lorsque tu imprimes ou enregistres en PDF, seules les notions cochées sont conservées.</div>
+  <div class="print-header">
+    <div class="print-title">Guide d’étude personnalisé — Chapitre 2</div>
+    <div class="print-meta">Période 1896-1945 · HQC404 · Histoire du Québec et du Canada · 4e secondaire</div>
+    <div class="print-meta" id="printStudentLine">Élève : </div>
+  </div>
+  <section class="unit open" id="u1">
+  <button class="unit-header" type="button" onclick="toggleUnit('u1')">
+    <span class="unit-title">1. Les nationalismes et l’autonomie du Canada</span>
+    <span class="unit-count" id="count-u1">0 / 5</span>
+    <span class="unit-chevron">▼</span>
+  </button>
+  <div class="unit-body">
+    <div class="revision-item" data-item-id="u1_i1" data-unit="u1">
+  <div class="item-main">
+    <input id="u1_i1" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u1_i1" class="statement"><span class="item-no">1.a</span> Je sais pourquoi le Canada n’est pas encore complètement indépendant au début du 20e siècle.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Au début du 20e siècle, le Canada est un dominion de l’Empire britannique. Il gère une partie importante de ses affaires intérieures, mais le Royaume-Uni conserve encore un rôle important dans les affaires extérieures et militaires. Cette situation explique les débats sur l’autonomie du Canada.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u1_i2" data-unit="u1">
+  <div class="item-main">
+    <input id="u1_i2" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u1_i2" class="statement"><span class="item-no">1.b</span> Je sais ce qu’est l’impérialisme britannique.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">L’impérialisme britannique est l’attachement à l’Empire britannique. Plusieurs Canadiens anglais souhaitent que le Canada soutienne militairement et politiquement le Royaume-Uni. Pour eux, participer aux guerres de l’Empire est une preuve de loyauté.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u1_i3" data-unit="u1">
+  <div class="item-main">
+    <input id="u1_i3" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u1_i3" class="statement"><span class="item-no">1.c</span> Je sais ce qu’est le nationalisme canadien-français.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Le nationalisme canadien-français défend l’autonomie du Canada par rapport au Royaume-Uni et la protection des droits des Canadiens français. Henri Bourassa est une figure importante de ce courant. Il s’oppose à l’idée que le Canada participe automatiquement aux guerres de l’Empire britannique.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u1_i4" data-unit="u1">
+  <div class="item-main">
+    <input id="u1_i4" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u1_i4" class="statement"><span class="item-no">1.d</span> Je sais pourquoi la guerre des Boers divise la population canadienne.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">En 1899, le Royaume-Uni demande l’aide du Canada dans la guerre des Boers. Plusieurs Canadiens anglais veulent soutenir l’Empire britannique, tandis que plusieurs Canadiens français s’y opposent. Laurier choisit un compromis : seuls des volontaires canadiens sont envoyés.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u1_i5" data-unit="u1">
+  <div class="item-main">
+    <input id="u1_i5" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u1_i5" class="statement"><span class="item-no">1.e</span> Je sais pourquoi la création d’une marine canadienne provoque un débat.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">En 1910, Laurier crée une marine canadienne. Les impérialistes la trouvent trop faible pour aider efficacement le Royaume-Uni. Les nationalistes canadiens-français craignent qu’elle entraîne le Canada dans les guerres de l’Empire. Ce débat montre les tensions entre impérialisme britannique et autonomie canadienne.</div>
+  </div>
+</div>
+  </div>
+</section><section class="unit " id="u2">
+  <button class="unit-header" type="button" onclick="toggleUnit('u2')">
+    <span class="unit-title">2. Le gouvernement Laurier, l’immigration et le territoire</span>
+    <span class="unit-count" id="count-u2">0 / 5</span>
+    <span class="unit-chevron">▼</span>
+  </button>
+  <div class="unit-body">
+    <div class="revision-item" data-item-id="u2_i1" data-unit="u2">
+  <div class="item-main">
+    <input id="u2_i1" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u2_i1" class="statement"><span class="item-no">2.a</span> Je sais pourquoi l’élection de Wilfrid Laurier en 1896 est importante.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Wilfrid Laurier devient le premier Canadien français à être premier ministre du Canada. Il dirige le pays de 1896 à 1911. Son gouvernement libéral cherche souvent des compromis entre les Canadiens français et les Canadiens anglais.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u2_i2" data-unit="u2">
+  <div class="item-main">
+    <input id="u2_i2" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u2_i2" class="statement"><span class="item-no">2.b</span> Je sais ce qu’est le compromis Laurier-Greenway.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Le compromis Laurier-Greenway est conclu en 1897 à propos des écoles francophones et catholiques du Manitoba. Il permet un enseignement religieux à certains moments et l’enseignement en français si un nombre suffisant d’élèves le demande. Ce n’est pas une victoire complète pour les francophones, mais cela montre la politique de compromis de Laurier.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u2_i3" data-unit="u2">
+  <div class="item-main">
+    <input id="u2_i3" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u2_i3" class="statement"><span class="item-no">2.c</span> Je sais pourquoi le gouvernement canadien encourage l’immigration vers l’Ouest.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Le gouvernement canadien veut peupler les Prairies, développer l’agriculture et créer un marché pour les produits manufacturés de l’Est. Il attire des immigrants en offrant des terres et en faisant de la publicité à l’étranger.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u2_i4" data-unit="u2">
+  <div class="item-main">
+    <input id="u2_i4" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u2_i4" class="statement"><span class="item-no">2.d</span> Je sais que l’immigration est aussi marquée par la discrimination et la xénophobie.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Le Canada favorise certains immigrants, surtout ceux du Royaume-Uni, des États-Unis et de l’Europe. D’autres groupes subissent de la discrimination. La xénophobie mène à des mesures restrictives, comme la taxe d’entrée imposée aux immigrants chinois.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u2_i5" data-unit="u2">
+  <div class="item-main">
+    <input id="u2_i5" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u2_i5" class="statement"><span class="item-no">2.e</span> Je sais que le territoire canadien s’agrandit au début du 20e siècle.</label>
+    <span class="priority-badge badge-reconnaitre">À reconnaître</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Le Yukon est créé en 1898. L’Alberta et la Saskatchewan deviennent des provinces en 1905. Ces changements montrent l’importance du peuplement de l’Ouest dans le développement du Canada.</div>
+  </div>
+</div>
+  </div>
+</section><section class="unit " id="u3">
+  <button class="unit-header" type="button" onclick="toggleUnit('u3')">
+    <span class="unit-title">3. La deuxième phase d’industrialisation</span>
+    <span class="unit-count" id="count-u3">0 / 5</span>
+    <span class="unit-chevron">▼</span>
+  </button>
+  <div class="unit-body">
+    <div class="revision-item" data-item-id="u3_i1" data-unit="u3">
+  <div class="item-main">
+    <input id="u3_i1" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u3_i1" class="statement"><span class="item-no">3.a</span> Je sais ce qu’est la deuxième phase d’industrialisation.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">La deuxième phase d’industrialisation se développe surtout au début du 20e siècle. Elle repose sur l’exploitation des ressources naturelles, l’hydroélectricité, les industries lourdes et les investissements étrangers, surtout américains.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u3_i2" data-unit="u3">
+  <div class="item-main">
+    <input id="u3_i2" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u3_i2" class="statement"><span class="item-no">3.b</span> Je sais pourquoi l’hydroélectricité est importante.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">L’hydroélectricité permet d’alimenter de grandes usines en énergie. Au Québec, les rivières favorisent la construction de barrages et le développement d’industries comme les pâtes et papiers, les mines et l’aluminium.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u3_i3" data-unit="u3">
+  <div class="item-main">
+    <input id="u3_i3" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u3_i3" class="statement"><span class="item-no">3.c</span> Je sais quelles ressources naturelles sont exploitées.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Les principales ressources exploitées sont le bois, les minerais et l’eau. Leur exploitation favorise le développement de régions comme la Mauricie, le Saguenay–Lac-Saint-Jean et l’Abitibi.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u3_i4" data-unit="u3">
+  <div class="item-main">
+    <input id="u3_i4" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u3_i4" class="statement"><span class="item-no">3.d</span> Je sais ce qu’est le capitalisme de monopole.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Le capitalisme de monopole désigne la concentration d’un secteur économique entre les mains de quelques grandes entreprises. Ces entreprises disposent des capitaux nécessaires pour construire des barrages, des usines et des réseaux de transport.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u3_i5" data-unit="u3">
+  <div class="item-main">
+    <input id="u3_i5" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u3_i5" class="statement"><span class="item-no">3.e</span> Je sais quel rôle joue l’État dans l’économie durant cette période.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Les gouvernements interviennent peu directement dans l’économie. Ils favorisent plutôt les entreprises privées, les investissements étrangers et la construction d’infrastructures qui facilitent l’exploitation des ressources.</div>
+  </div>
+</div>
+  </div>
+</section><section class="unit " id="u4">
+  <button class="unit-header" type="button" onclick="toggleUnit('u4')">
+    <span class="unit-title">4. La société québécoise : Église, éducation et femmes</span>
+    <span class="unit-count" id="count-u4">0 / 5</span>
+    <span class="unit-chevron">▼</span>
+  </button>
+  <div class="unit-body">
+    <div class="revision-item" data-item-id="u4_i1" data-unit="u4">
+  <div class="item-main">
+    <input id="u4_i1" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u4_i1" class="statement"><span class="item-no">4.a</span> Je sais quel rôle joue l’Église catholique dans la société québécoise.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">L’Église catholique demeure très influente au Québec. Elle encadre l’éducation, la santé, la morale, les œuvres sociales et une partie du monde ouvrier. Elle défend une société fondée sur la religion catholique, la famille et les valeurs traditionnelles.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u4_i2" data-unit="u4">
+  <div class="item-main">
+    <input id="u4_i2" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u4_i2" class="statement"><span class="item-no">4.b</span> Je sais ce qu’est le clérico-nationalisme.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Le clérico-nationalisme est un courant de pensée qui associe la défense de la nation canadienne-française à la religion catholique. Il insiste sur la langue française, la foi catholique, la famille, l’agriculture et le rôle central du clergé. Lionel Groulx est une figure importante de ce courant.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u4_i3" data-unit="u4">
+  <div class="item-main">
+    <input id="u4_i3" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u4_i3" class="statement"><span class="item-no">4.c</span> Je sais pourquoi l’éducation des francophones accuse un retard.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">L’éducation est largement contrôlée par le clergé. Plusieurs enfants quittent tôt l’école pour travailler, surtout dans les familles pauvres ou agricoles. Les francophones poursuivent moins longtemps leurs études que les anglophones. L’école obligatoire est adoptée tardivement au Québec, en 1943.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u4_i4" data-unit="u4">
+  <div class="item-main">
+    <input id="u4_i4" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u4_i4" class="statement"><span class="item-no">4.d</span> Je sais quelles sont les principales revendications des femmes.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Les femmes revendiquent l’accès à l’éducation supérieure, de meilleurs droits juridiques, de meilleures conditions de travail et le droit de vote. Des militantes comme Marie Lacoste Gérin-Lajoie, Carrie Derick, Idola Saint-Jean et Thérèse Casgrain participent à ces luttes.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u4_i5" data-unit="u4">
+  <div class="item-main">
+    <input id="u4_i5" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u4_i5" class="statement"><span class="item-no">4.e</span> Je sais pourquoi le droit de vote des femmes est une étape importante.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Les femmes obtiennent le droit de vote au fédéral en 1918, puis au Québec en 1940. Cette victoire est le résultat de longues luttes féministes, malgré l’opposition du clergé et de plusieurs forces conservatrices.</div>
+  </div>
+</div>
+  </div>
+</section><section class="unit " id="u5">
+  <button class="unit-header" type="button" onclick="toggleUnit('u5')">
+    <span class="unit-title">5. La Première Guerre mondiale et l’autonomie du Canada</span>
+    <span class="unit-count" id="count-u5">0 / 6</span>
+    <span class="unit-chevron">▼</span>
+  </button>
+  <div class="unit-body">
+    <div class="revision-item" data-item-id="u5_i1" data-unit="u5">
+  <div class="item-main">
+    <input id="u5_i1" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u5_i1" class="statement"><span class="item-no">5.a</span> Je sais pourquoi le Canada entre automatiquement dans la Première Guerre mondiale.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">En 1914, le Canada est encore un dominion de l’Empire britannique. Lorsque le Royaume-Uni déclare la guerre à l’Allemagne, le Canada est automatiquement entraîné dans le conflit. Cela montre que son autonomie extérieure est encore limitée.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u5_i2" data-unit="u5">
+  <div class="item-main">
+    <input id="u5_i2" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u5_i2" class="statement"><span class="item-no">5.b</span> Je sais ce qu’est un gouvernement de guerre.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Un gouvernement de guerre utilise des pouvoirs exceptionnels pour organiser l’effort militaire, économique et social. La Loi sur les mesures de guerre permet au gouvernement fédéral de contrôler davantage l’économie, l’information et la population.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u5_i3" data-unit="u5">
+  <div class="item-main">
+    <input id="u5_i3" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u5_i3" class="statement"><span class="item-no">5.c</span> Je sais ce qu’est l’effort de guerre.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">L’effort de guerre regroupe toutes les actions nécessaires pour soutenir le conflit : enrôlement des soldats, production d’armes et de munitions, travail des femmes dans les usines, financement par les impôts et obligations de la Victoire.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u5_i4" data-unit="u5">
+  <div class="item-main">
+    <input id="u5_i4" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u5_i4" class="statement"><span class="item-no">5.d</span> Je sais pourquoi la conscription de 1917 provoque une crise.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">En 1917, le gouvernement de Robert Borden impose le service militaire obligatoire. Plusieurs Canadiens français s’y opposent, car ils ne veulent pas être forcés de combattre pour l’Empire britannique. La crise de la conscription divise profondément le Canada.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u5_i5" data-unit="u5">
+  <div class="item-main">
+    <input id="u5_i5" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u5_i5" class="statement"><span class="item-no">5.e</span> Je sais comment la Première Guerre mondiale favorise l’autonomie du Canada.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">La participation du Canada à la guerre renforce sa reconnaissance internationale. Le Canada signe le traité de Versailles et obtient un siège à la Société des Nations. Cette évolution mène plus tard au Statut de Westminster.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u5_i6" data-unit="u5">
+  <div class="item-main">
+    <input id="u5_i6" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u5_i6" class="statement"><span class="item-no">5.f</span> Je sais ce qu’est le Statut de Westminster.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Le Statut de Westminster, adopté en 1931 par le Parlement britannique, reconnaît l’autonomie législative des dominions. Le Canada obtient une plus grande autonomie dans ses affaires extérieures. Il n’est toutefois pas encore complètement indépendant sur le plan constitutionnel.</div>
+  </div>
+</div>
+  </div>
+</section><section class="unit " id="u6">
+  <button class="unit-header" type="button" onclick="toggleUnit('u6')">
+    <span class="unit-title">6. Les années 1920 : urbanisation et culture de masse</span>
+    <span class="unit-count" id="count-u6">0 / 5</span>
+    <span class="unit-chevron">▼</span>
+  </button>
+  <div class="unit-body">
+    <div class="revision-item" data-item-id="u6_i1" data-unit="u6">
+  <div class="item-main">
+    <input id="u6_i1" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u6_i1" class="statement"><span class="item-no">6.a</span> Je sais pourquoi les années 1920 sont appelées les Années folles.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Les années 1920 sont une période de prospérité économique, de consommation et d’optimisme. Le crédit, la publicité et les nouveaux biens de consommation transforment les habitudes de vie d’une partie de la population.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u6_i2" data-unit="u6">
+  <div class="item-main">
+    <input id="u6_i2" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u6_i2" class="statement"><span class="item-no">6.b</span> Je sais ce qu’est l’urbanisation durant cette période.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">La population urbaine augmente rapidement. Vers les années 1920, la population urbaine dépasse la population rurale au Québec. Les villes offrent plus d’emplois, de services et de loisirs.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u6_i3" data-unit="u6">
+  <div class="item-main">
+    <input id="u6_i3" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u6_i3" class="statement"><span class="item-no">6.c</span> Je sais comment les conditions de vie urbaines s’améliorent.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Les villes développent des services publics et des infrastructures : aqueducs, égouts, transports en commun, routes, filtration de l’eau, pasteurisation du lait et mesures de santé publique. Ces changements améliorent les conditions de vie, surtout dans les milieux urbains.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u6_i4" data-unit="u6">
+  <div class="item-main">
+    <input id="u6_i4" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u6_i4" class="statement"><span class="item-no">6.d</span> Je sais ce qu’est la culture de masse.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">La culture de masse est une culture diffusée à un large public par des moyens comme la radio, le cinéma, les journaux, le sport professionnel et les cabarets. Elle transforme les loisirs et les habitudes culturelles.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u6_i5" data-unit="u6">
+  <div class="item-main">
+    <input id="u6_i5" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u6_i5" class="statement"><span class="item-no">6.e</span> Je sais pourquoi l’Église critique certains aspects de la culture de masse.</label>
+    <span class="priority-badge badge-secondaire">Secondaire</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">L’Église catholique voit dans le cinéma, les cabarets, la danse et certaines modes une menace pour la morale traditionnelle. Elle s’oppose à plusieurs changements associés à l’américanisation et aux nouvelles mœurs urbaines.</div>
+  </div>
+</div>
+  </div>
+</section><section class="unit " id="u7">
+  <button class="unit-header" type="button" onclick="toggleUnit('u7')">
+    <span class="unit-title">7. La Grande Dépression et la remise en question du capitalisme</span>
+    <span class="unit-count" id="count-u7">0 / 6</span>
+    <span class="unit-chevron">▼</span>
+  </button>
+  <div class="unit-body">
+    <div class="revision-item" data-item-id="u7_i1" data-unit="u7">
+  <div class="item-main">
+    <input id="u7_i1" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u7_i1" class="statement"><span class="item-no">7.a</span> Je sais ce qui cause la Grande Dépression.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">La Grande Dépression commence après le krach boursier de 1929. Elle est liée à la spéculation, à l’achat d’actions à crédit et à la surproduction. Les entreprises produisent plus que ce que les consommateurs peuvent acheter.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u7_i2" data-unit="u7">
+  <div class="item-main">
+    <input id="u7_i2" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u7_i2" class="statement"><span class="item-no">7.b</span> Je sais quelles sont les conséquences de la crise économique.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">La crise entraîne une forte hausse du chômage, une baisse de la production, une diminution des salaires, une chute des exportations et une grande pauvreté. Plusieurs familles dépendent des secours directs et de la charité.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u7_i3" data-unit="u7">
+  <div class="item-main">
+    <input id="u7_i3" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u7_i3" class="statement"><span class="item-no">7.c</span> Je sais comment les gouvernements interviennent pendant la crise.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Au début, les gouvernements interviennent peu, selon les principes du libéralisme économique. Devant l’ampleur de la crise, ils mettent en place des travaux publics, des secours directs et des programmes de colonisation.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u7_i4" data-unit="u7">
+  <div class="item-main">
+    <input id="u7_i4" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u7_i4" class="statement"><span class="item-no">7.d</span> Je sais ce qu’est le keynésianisme.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Le keynésianisme est l’idée que l’État doit intervenir dans l’économie pour relancer l’activité économique. Il peut créer des emplois, financer des travaux publics et soutenir les citoyens afin de stimuler la consommation.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u7_i5" data-unit="u7">
+  <div class="item-main">
+    <input id="u7_i5" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u7_i5" class="statement"><span class="item-no">7.e</span> Je sais pourquoi le capitalisme est remis en question durant les années 1930.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">La crise économique fait perdre confiance dans le capitalisme libéral. Plusieurs personnes cherchent d’autres solutions économiques et politiques. Cela favorise la montée d’idées comme le socialisme, le communisme, le fascisme ou le crédit social.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u7_i6" data-unit="u7">
+  <div class="item-main">
+    <input id="u7_i6" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u7_i6" class="statement"><span class="item-no">7.f</span> Je sais pourquoi l’Union nationale arrive au pouvoir en 1936.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">La crise économique provoque une insatisfaction envers le gouvernement libéral. L’Union nationale de Maurice Duplessis promet de défendre les intérêts du Québec, de combattre certains abus économiques et de proposer une réponse conservatrice à la crise.</div>
+  </div>
+</div>
+  </div>
+</section><section class="unit " id="u8">
+  <button class="unit-header" type="button" onclick="toggleUnit('u8')">
+    <span class="unit-title">8. Les Autochtones et les politiques d’assimilation</span>
+    <span class="unit-count" id="count-u8">0 / 4</span>
+    <span class="unit-chevron">▼</span>
+  </button>
+  <div class="unit-body">
+    <div class="revision-item" data-item-id="u8_i1" data-unit="u8">
+  <div class="item-main">
+    <input id="u8_i1" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u8_i1" class="statement"><span class="item-no">8.a</span> Je sais que le gouvernement canadien poursuit une politique d’assimilation envers les Autochtones.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Entre 1896 et 1945, le gouvernement canadien cherche encore à assimiler les Premières Nations et, graduellement, la nation inuite. L’objectif est de leur faire abandonner leurs langues, leurs cultures et leurs modes de vie pour adopter ceux de la société dominante.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u8_i2" data-unit="u8">
+  <div class="item-main">
+    <input id="u8_i2" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u8_i2" class="statement"><span class="item-no">8.b</span> Je sais quel rôle joue la Loi sur les Indiens.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">La Loi sur les Indiens place les Premières Nations sous la responsabilité du gouvernement fédéral. Elle encadre plusieurs aspects de leur vie et limite leur autonomie. Elle sert d’outil de contrôle et d’assimilation.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u8_i3" data-unit="u8">
+  <div class="item-main">
+    <input id="u8_i3" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u8_i3" class="statement"><span class="item-no">8.c</span> Je sais pourquoi les pensionnats autochtones sont importants à comprendre.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Les pensionnats autochtones visent à assimiler les enfants autochtones. Ils les séparent de leur famille, interdisent souvent leur langue et leur culture, et leur imposent une éducation contrôlée par l’État et les Églises. Cette politique a des conséquences graves et durables.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u8_i4" data-unit="u8">
+  <div class="item-main">
+    <input id="u8_i4" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u8_i4" class="statement"><span class="item-no">8.d</span> Je sais ce qui change pour les Inuits en 1939.</label>
+    <span class="priority-badge badge-reconnaitre">À reconnaître</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">En 1939, la Cour suprême du Canada reconnaît que les Inuits relèvent du gouvernement fédéral. Cela montre que les politiques fédérales envers les peuples autochtones s’étendent aussi progressivement à la nation inuite.</div>
+  </div>
+</div>
+  </div>
+</section><section class="unit " id="u9">
+  <button class="unit-header" type="button" onclick="toggleUnit('u9')">
+    <span class="unit-title">9. La Seconde Guerre mondiale et les réformes Godbout</span>
+    <span class="unit-count" id="count-u9">0 / 6</span>
+    <span class="unit-chevron">▼</span>
+  </button>
+  <div class="unit-body">
+    <div class="revision-item" data-item-id="u9_i1" data-unit="u9">
+  <div class="item-main">
+    <input id="u9_i1" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u9_i1" class="statement"><span class="item-no">9.a</span> Je sais pourquoi la Seconde Guerre mondiale commence en Europe.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">La Seconde Guerre mondiale est liée au climat politique et économique des années 1930 : crise économique, montée du fascisme et du nazisme, militarisme et expansion territoriale de l’Allemagne. L’invasion de la Pologne par l’Allemagne en 1939 déclenche le conflit.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u9_i2" data-unit="u9">
+  <div class="item-main">
+    <input id="u9_i2" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u9_i2" class="statement"><span class="item-no">9.b</span> Je sais pourquoi l’entrée en guerre du Canada en 1939 montre son autonomie.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Contrairement à 1914, le Canada ne suit pas automatiquement le Royaume-Uni. Grâce au Statut de Westminster, le Parlement canadien déclare lui-même la guerre à l’Allemagne le 10 septembre 1939. Cela montre la plus grande autonomie du Canada.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u9_i3" data-unit="u9">
+  <div class="item-main">
+    <input id="u9_i3" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u9_i3" class="statement"><span class="item-no">9.c</span> Je sais ce qu’est l’effort de guerre durant la Seconde Guerre mondiale.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">L’effort de guerre mobilise l’armée, l’industrie, les finances et la population. Le Canada produit du matériel militaire, impose le rationnement, vend des obligations de la Victoire et mobilise les hommes et les femmes pour soutenir les Alliés.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u9_i4" data-unit="u9">
+  <div class="item-main">
+    <input id="u9_i4" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u9_i4" class="statement"><span class="item-no">9.d</span> Je sais pourquoi le plébiscite de 1942 divise le Canada.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Mackenzie King demande à la population de le libérer de sa promesse de ne pas imposer la conscription pour le service outre-mer. Le Canada anglais vote majoritairement oui, tandis que le Québec vote majoritairement non. Cette division rappelle la crise de 1917.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u9_i5" data-unit="u9">
+  <div class="item-main">
+    <input id="u9_i5" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u9_i5" class="statement"><span class="item-no">9.e</span> Je sais quelles réformes sont adoptées par le gouvernement Godbout.</label>
+    <span class="priority-badge badge-essentiel">Essentiel</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">Le gouvernement d’Adélard Godbout adopte plusieurs réformes importantes : droit de vote des femmes au Québec en 1940, fréquentation scolaire obligatoire et création d’Hydro-Québec en 1944. Ces réformes annoncent une modernisation plus importante du Québec après 1945.</div>
+  </div>
+</div><div class="revision-item" data-item-id="u9_i6" data-unit="u9">
+  <div class="item-main">
+    <input id="u9_i6" type="checkbox" class="check-input" aria-label="Marquer cette notion à revoir">
+    <label for="u9_i6" class="statement"><span class="item-no">9.f</span> Je sais pourquoi la Seconde Guerre mondiale transforme l’économie canadienne.</label>
+    <span class="priority-badge badge-important">Important</span>
+  </div>
+  <div class="note-card">
+    <div class="note-title">À revoir</div>
+    <div class="note-text">La guerre met fin à la Grande Dépression en relançant la production industrielle. Les usines fonctionnent à plein régime pour produire du matériel militaire. L’État intervient davantage dans l’économie et la guerre renforce le rôle international du Canada.</div>
+  </div>
+</div>
+  </div>
+</section>
+</main>
+<script>
+const STORAGE_KEY = 'hqc404_chapitre2_revision_annuelle_v1';
+const ID_KEY = 'hqc404_chapitre2_identite_v1';
+function getState() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; } catch(e) { return {}; } }
+function saveState() {
+  const state = {};
+  document.querySelectorAll('.check-input').forEach(cb => { state[cb.id] = cb.checked; });
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+}
+function getIdentity() { try { return JSON.parse(localStorage.getItem(ID_KEY)) || {}; } catch(e) { return {}; } }
+function setIdentity(obj) { localStorage.setItem(ID_KEY, JSON.stringify(obj)); }
+function showIdentityForm() {
+  const id = getIdentity();
+  document.getElementById('prenom').value = id.prenom || '';
+  document.getElementById('nom').value = id.nom || '';
+  document.getElementById('groupe').value = id.groupe || '';
+  document.getElementById('identOverlay').classList.add('show');
+  setTimeout(() => document.getElementById('prenom').focus(), 50);
+}
+function saveIdentity() {
+  const prenom = document.getElementById('prenom').value.trim();
+  const nom = document.getElementById('nom').value.trim();
+  const groupe = document.getElementById('groupe').value.trim();
+  if (!prenom || !nom || !groupe) { alert('Veuillez inscrire le prénom, le nom et le groupe.'); return; }
+  setIdentity({ prenom, nom, groupe });
+  document.getElementById('identOverlay').classList.remove('show');
+  updateIdentityDisplay();
+}
+function updateIdentityDisplay() {
+  const id = getIdentity();
+  const text = (id.prenom && id.nom && id.groupe) ? `${id.prenom} ${id.nom} — Groupe ${id.groupe}` : 'non identifié';
+  document.getElementById('studentLine').innerHTML = `Élève : <span>${escapeHtml(text)}</span>`;
+  document.getElementById('printStudentLine').textContent = 'Élève : ' + text;
+}
+function escapeHtml(str) { return String(str).replace(/[&<>'"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#039;','"':'&quot;'}[c])); }
+function toggleUnit(id) { document.getElementById(id).classList.toggle('open'); }
+function updateItem(cb) {
+  const item = cb.closest('.revision-item');
+  item.classList.toggle('checked', cb.checked);
+  updateCounts();
+  saveState();
+}
+function updateCounts() {
+  const all = document.querySelectorAll('.check-input');
+  const checked = document.querySelectorAll('.check-input:checked');
+  document.getElementById('count').textContent = checked.length;
+  document.getElementById('progressFill').style.width = all.length ? `${(checked.length/all.length)*100}%` : '0%';
+  document.querySelectorAll('.unit').forEach(unit => {
+    const unitChecks = unit.querySelectorAll('.check-input');
+    const unitChecked = unit.querySelectorAll('.check-input:checked');
+    const counter = document.getElementById('count-' + unit.id);
+    if (counter) counter.textContent = `${unitChecked.length} / ${unitChecks.length}`;
+  });
+}
+function resetAll() {
+  if (!confirm('Réinitialiser les cases cochées pour ce chapitre ?')) return;
+  document.querySelectorAll('.check-input').forEach(cb => { cb.checked = false; cb.closest('.revision-item').classList.remove('checked'); });
+  localStorage.removeItem(STORAGE_KEY);
+  updateCounts();
+}
+function generatePDF() {
+  const id = getIdentity();
+  if (!id.prenom || !id.nom || !id.groupe) { showIdentityForm(); alert('Veuillez d’abord identifier l’élève.'); return; }
+  if (document.querySelectorAll('.check-input:checked').length === 0) { alert('Aucune notion n’est cochée. Coche au moins une notion à revoir avant de générer le guide.'); return; }
+  updateIdentityDisplay();
+  window.print();
+}
+function init() {
+  document.querySelectorAll('.unit').forEach(unit => unit.setAttribute('data-print-title', unit.querySelector('.unit-title').textContent));
+  const state = getState();
+  document.querySelectorAll('.check-input').forEach(cb => {
+    cb.checked = !!state[cb.id];
+    cb.closest('.revision-item').classList.toggle('checked', cb.checked);
+    cb.addEventListener('change', () => updateItem(cb));
+    cb.closest('.item-main').addEventListener('click', e => {
+      if (e.target.tagName.toLowerCase() === 'input' || e.target.tagName.toLowerCase() === 'label') return;
+      cb.checked = !cb.checked;
+      cb.dispatchEvent(new Event('change'));
+    });
+  });
+  updateCounts();
+  updateIdentityDisplay();
+  const id = getIdentity();
+  if (!id.prenom || !id.nom || !id.groupe) showIdentityForm();
+}
+document.addEventListener('DOMContentLoaded', init);
+</script>
+</body>
+</html>
